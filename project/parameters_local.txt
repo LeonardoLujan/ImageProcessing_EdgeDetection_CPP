@@ -1,0 +1,41 @@
+# HW3 - Local Parameter File
+# Tests each function individually
+# Format: source output #roi x y width height function [params]
+
+# ============================================================
+# 1. 7x7 Sobel Edge Detection (no OpenCV)
+# ============================================================
+baboon.pgm baboon_sobel_T100.pgm 1 100 100 100 100 sobelEdge 100
+baboon.pgm baboon_sobel_T50.pgm 1 100 100 100 100 sobelEdge 50
+
+# ============================================================
+# 2. Gaussian Smoothing + 5x5 Sobel (scale of edges)
+# ============================================================
+baboon.pgm baboon_gauss_s0.pgm 1 100 100 100 100 gaussianSobel 0 100
+baboon.pgm baboon_gauss_s1.pgm 1 100 100 100 100 gaussianSobel 1.0 100
+baboon.pgm baboon_gauss_s2.pgm 1 100 100 100 100 gaussianSobel 2.0 100
+baboon.pgm baboon_gauss_s3.pgm 1 100 100 100 100 gaussianSobel 3.0 100
+
+# ============================================================
+# 3. Otsu Thresholding on Gradient Magnitude (OpenCV)
+# ============================================================
+baboon.pgm baboon_otsu.pgm 1 100 100 100 100 otsuEdge
+
+# ============================================================
+# 4. Canny Edge Detection (OpenCV)
+# ============================================================
+baboon.pgm baboon_canny.pgm 1 100 100 100 100 cannyEdge 50 150
+
+# ============================================================
+# 5. HSV Pathway Analysis (OpenCV)
+# ============================================================
+peppers.ppm color_hsv_H.pgm 1 100 100 100 100 hsvCanny H 50 150
+peppers.ppm color_hsv_S.pgm 1 100 100 100 100 hsvCanny S 50 150
+peppers.ppm color_hsv_V.pgm 1 100 100 100 100 hsvCanny V 50 150
+peppers.ppm color_hsv_ALL.pgm 1 100 100 100 100 hsvCanny A 50 150
+
+# ============================================================
+# 6. Hough Circle Detection - Extra Credit (OpenCV)
+# ============================================================
+coins.pgm coins_hough_nogauss.pgm 1 0 0 768 502 houghCircles 0 0.0
+coins.pgm coins_hough_gauss.pgm 1 0 0 768 502 houghCircles 1 2.0

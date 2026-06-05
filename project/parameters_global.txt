@@ -1,0 +1,40 @@
+# HW3 - Global Parameter File
+# Tests all functions with multiple images and varied parameters
+# Format: source output #roi x y width height function [params]
+
+# ============================================================
+# Baboon image - all functions
+# ============================================================
+baboon.pgm baboon_sobel_T100.pgm 1 100 100 100 100 sobelEdge 100
+baboon.pgm baboon_sobel_T50.pgm 1 100 100 100 100 sobelEdge 50
+baboon.pgm baboon_gauss_s0.pgm 1 100 100 100 100 gaussianSobel 0 100
+baboon.pgm baboon_gauss_s1.pgm 1 100 100 100 100 gaussianSobel 1.0 100
+baboon.pgm baboon_gauss_s2.pgm 1 100 100 100 100 gaussianSobel 2.0 100
+baboon.pgm baboon_gauss_s3.pgm 1 100 100 100 100 gaussianSobel 3.0 100
+baboon.pgm baboon_otsu.pgm 1 100 100 100 100 otsuEdge
+baboon.pgm baboon_canny.pgm 1 100 100 100 100 cannyEdge 50 150
+baboon.pgm baboon_10roi.pgm 10 0 0 100 100 sobelEdge 100 0 150 100 100 sobelEdge 100 0 300 100 100 sobelEdge 100 120 0 100 100 sobelEdge 100 120 150 100 100 sobelEdge 100 120 300 100 100 sobelEdge 100 250 0 100 100 sobelEdge 100 250 150 100 100 sobelEdge 100 250 300 100 100 sobelEdge 100 380 50 100 100 sobelEdge 100
+
+# ============================================================
+# Cow image - second grayscale image
+# ============================================================
+Cow_Image_Normal.pgm cow_sobel_T100.pgm 1 100 100 100 100 sobelEdge 100
+Cow_Image_Normal.pgm cow_sobel_T50.pgm 1 100 100 100 100 sobelEdge 50
+Cow_Image_Normal.pgm cow_gauss_s1.pgm 1 100 100 100 100 gaussianSobel 1.0 100
+Cow_Image_Normal.pgm cow_gauss_s3.pgm 1 100 100 100 100 gaussianSobel 3.0 100
+Cow_Image_Normal.pgm cow_otsu.pgm 1 100 100 100 100 otsuEdge
+Cow_Image_Normal.pgm cow_canny.pgm 1 250 150 200 200 cannyEdge 50 150
+
+# ============================================================
+# Peppers color image - HSV analysis
+# ============================================================
+peppers.ppm color_hsv_H.pgm 1 100 100 100 100 hsvCanny H 50 150
+peppers.ppm color_hsv_S.pgm 1 100 100 100 100 hsvCanny S 50 150
+peppers.ppm color_hsv_V.pgm 1 100 100 100 100 hsvCanny V 50 150
+peppers.ppm color_hsv_ALL.pgm 1 100 100 100 100 hsvCanny A 50 150
+
+# ============================================================
+# Coins image - Hough circle detection (extra credit)
+# ============================================================
+coins.pgm coins_hough_nogauss.pgm 1 0 0 768 502 houghCircles 0 0.0
+coins.pgm coins_hough_gauss.pgm 1 0 0 768 502 houghCircles 1 2.0
