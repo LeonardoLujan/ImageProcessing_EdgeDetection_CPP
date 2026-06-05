@@ -1,0 +1,11 @@
+# Compiled objects and binaries
+*.o
+*.a
+bin/
+lib/
+
+# macOS
+.DS_Store
+
+# Editor artifacts
+*.swp
